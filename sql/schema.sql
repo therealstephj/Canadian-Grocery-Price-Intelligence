@@ -1,11 +1,6 @@
 -- Canadian Grocery Price Intelligence
 --
--- STATUS: Draft for team review
---
--- TO REVIEW:
--- 1. Table matches agreed upon schema.
--- 2. Compound primary keys I made for fact tables using multiple
--- foreign keys is correct and will work for our use case.
+-- STATUS: Approved and merged into main branch
 
 Begin;
 
@@ -89,13 +84,13 @@ CREATE TABLE IF NOT EXISTS fact_forecast(
     backtest_rmse NUMERIC(12, 2),
     backtest_mape_pct NUMERIC(12, 2),
 
-    CONSTRAINT fact_forecast_pk PRIMARY KEY (date_key, geography_key, product_key, model)
+    CONSTRAINT fact_forecast_pk PRIMARY KEY (date_key, geography_key, product_key, model),
     CONSTRAINT fact_forecast_date_fk FOREIGN KEY (date_key) 
         REFERENCES dim_date (date_key),
     CONSTRAINT fact_forecast_geography_fk FOREIGN KEY (geography_key) 
         REFERENCES dim_geography (geography_key),
     CONSTRAINT fact_forecast_product_fk FOREIGN KEY (product_key) 
-        REFERENCES dim_product (product_key)
+        REFERENCES dim_product (product_key),
     CONSTRAINT fact_forecast_horizon_check CHECK (horizon_months > 0),
     CONSTRAINT fact_forecast_nonnegative_check CHECK (forecast >= 0),
     CONSTRAINT fact_forecast_interval_check
