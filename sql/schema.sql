@@ -1,11 +1,6 @@
 -- Canadian Grocery Price Intelligence
 --
--- STATUS: Draft for team review
---
--- TO REVIEW:
--- 1. Table matches agreed upon schema.
--- 2. Compound primary keys I made for fact tables using multiple
--- foreign keys is correct and will work for our use case.
+-- STATUS: Approved and merged into main branch
 
 Begin;
 
